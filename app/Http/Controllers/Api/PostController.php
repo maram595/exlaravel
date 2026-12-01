@@ -9,6 +9,11 @@ use App\Models\Post;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Database\Eloquent\Builder;
+use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 class PostController extends Controller
 {
  
@@ -42,4 +47,47 @@ public function index(IndexPostRequest $request): AnonymousResourceCollection
 
         return new PostResource($post->load('user', 'category'));
     }
+
+public function store(StorePostRequest $request): JsonResponse
+{
+    $validated = $request->validated();
+
+    $validated['is_published'] = $request->boolean('is_published');
+    $validated['published_at'] = $validated['is_published'] ? now() : null;
+
+    $post = $request->user()->posts()->create(
+        Arr::except($validated, ['tags'])
+    );
+
+    $post->tags()->sync($validated['tags'] ?? []);
+
+    return (new PostResource($post->load('user', 'category')))
+        ->response()
+        ->setStatusCode(201);
+}
+
+public function update(UpdatePostRequest $request, Post $post): PostResource
+{
+    $validated = $request->validated();
+
+    $validated['is_published'] = $request->boolean('is_published');
+    $validated['published_at'] = $validated['is_published']
+        ? ($post->published_at ?? now())
+        : null;
+
+    $post->update(Arr::except($validated, ['tags']));
+    $post->tags()->sync($validated['tags'] ?? []);
+
+    return new PostResource($post->load('user', 'category'));
+}
+
+public function destroy(Post $post): Response
+{
+    Gate::authorize('delete', $post);
+
+    $post->delete();
+
+    return response()->noContent();
+}
+
 }
