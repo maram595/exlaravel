@@ -8,21 +8,33 @@ use App\Http\Resources\PostResource;
 use App\Models\Post;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
-
+use Illuminate\Database\Eloquent\Builder;
 class PostController extends Controller
 {
-    public function index(IndexPostRequest $request): AnonymousResourceCollection
-    {
-        $perPage = (int) ($request->validated('per_page') ?? 5);
+ 
+public function index(IndexPostRequest $request): AnonymousResourceCollection
+{
+    $perPage = (int) ($request->validated('per_page') ?? 5);
 
-        $posts = Post::published()
-            ->with('user', 'category')
-            ->latest('id')
-            ->paginate($perPage)
-            ->withQueryString();
+    $posts = Post::published()
+        ->with('user', 'category')
+        ->when(
+            $request->validated('category'),
+            fn (Builder $query, string $slug) =>
+                $query->whereRelation('category', 'slug', $slug)
+        )
+        ->when(
+            $request->validated('tag'),
+            fn (Builder $query, string $slug) =>
+                $query->whereRelation('tags', 'slug', $slug)
+        )
+        ->latest('id')
+        ->paginate($perPage)
+        ->withQueryString();
 
-        return PostResource::collection($posts);
-    }
+    return PostResource::collection($posts);
+}
+
 
     public function show(Post $post): PostResource
     {

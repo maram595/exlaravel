@@ -36,5 +36,6 @@ return [
         'tags.*' => 'tag',
         'title' => 'titre',
         'per_page' => 'nombre par page',
+        'category' => 'catégorie',
     ],
 ];
