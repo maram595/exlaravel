@@ -4,13 +4,13 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-
+use Illuminate\Support\Facades\Gate;
 class UpdatePostRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
+public function authorize(): bool
+{
+    return Gate::allows('update', $this->route('post'));
+}
 
     public function rules(): array
     {

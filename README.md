@@ -1,148 +1,111 @@
-Mini-CMS — Laravel 13
 
-Projet pédagogique de création d'un système de gestion de contenu (Mini-CMS) avec Laravel 13.
-
-Le projet permet de gérer des articles, des catégories et des tags, avec un système d'authentification et de gestion des rôles.
-
-Fonctionnalités
-
-Authentification : inscription, connexion et déconnexion.
-
-Gestion des rôles : administrateur et auteur.
-
-Gestion des articles : création, modification, suppression et affichage.
-
-Gestion des catégories et des tags.
-
-Protection des accès avec les middlewares, les Gates et les Policies.
-
-Validation des données avec les Form Requests.
-
-Pages d'erreur personnalisées.
-
-API REST en lecture seule avec Laravel Sanctum.
-
-Ressources JSON avec PostResource et CategoryResource.
-
-Pagination et validation des paramètres de requête.
-
-Technologies utilisées
-
-PHP 8.3
-
-Laravel 13
-
-Composer
-
-SQLite
-
-Node.js et npm
-
-Blade
-
-Tailwind CSS
-
-Vite
-
-Laravel Sanctum
-
-Git et GitHub
-
-Prérequis
-
-PHP 8.3 ou une version compatible
-
-Composer
-
-Node.js et npm
-
-Git
-
-Installation
-
-Bash (Linux / macOS)
 
 git clone https://github.com/maram595/exlaravel.git
 cd exlaravel
+
+2. Installer les dépendances
+
 composer install
+npm install
+
+3. Configurer l'environnement
+
 cp .env.example .env
 php artisan key:generate
-npm install
 
-PowerShell (Windows)
+Sous Windows PowerShell, si la commande cp n'est pas disponible :
 
-git clone https://github.com/maram595/exlaravel.git
-cd exlaravel
-composer install
 Copy-Item .env.example .env
-php artisan key:generate
-npm install
 
-Configuration de la base de données
+Configurer la connexion à la base de données dans .env.
 
-Le projet utilise SQLite.
+4. Préparer la base de données
 
-Vérifier que la configuration du fichier .env correspond à la base de données utilisée.
+php artisan migrate
 
-Si le fichier SQLite n'existe pas encore, le créer :
+5. Lancer l'application
 
-New-Item database/database.sqlite -ItemType File
+Dans un premier terminal :
 
-Puis exécuter les migrations et les seeders :
+php artisan serve
 
-php artisan migrate --seed
+Dans un deuxième terminal :
 
-Lancer le projet
+npm run dev
 
-Pour démarrer le serveur Laravel et les outils de développement :
+L'application est accessible à l'adresse :
 
-composer run dev
+http://127.0.0.1:8000
 
-Ouvrir ensuite l'application à l'adresse :
+Fonctionnalités principales
 
-http://localhost:8000
+Espace public
 
-Authentification et rôles
+Affichage des articles publiés.
 
-L'application possède deux rôles :
+Consultation du détail d'un article.
 
-admin : peut gérer les catégories et les tags et administrer les articles.
+Consultation des articles par catégorie.
 
-author : peut gérer ses propres articles selon les autorisations définies.
+Affichage des catégories et des tags.
 
-Les accès sont protégés par les middlewares, les Gates et les Policies.
+Pagination des articles.
+
+Authentification
+
+Inscription des utilisateurs.
+
+Connexion et déconnexion.
+
+Gestion des sessions.
+
+Protection des routes nécessitant une authentification.
+
+Gestion des articles
+
+Création d'articles.
+
+Modification et suppression.
+
+Gestion du titre, du slug, de l'extrait et du contenu.
+
+Publication et dépublication.
+
+Association à une catégorie.
+
+Association à plusieurs tags.
+
+Gestion des brouillons.
+
+Administration
+
+Accès réservé aux administrateurs.
+
+Gestion des catégories.
+
+Gestion des tags.
+
+Contrôle des permissions avec les Gates et les Policies.
+
+Protection des routes d'administration.
 
 API REST
 
-L'API est installée avec la commande :
+L'API est installée avec Laravel Sanctum.
 
-php artisan install:api
+Les réponses sont au format JSON.
 
-Laravel Sanctum est utilisé pour préparer l'authentification API par jetons. La gestion des jetons sera développée dans la session 14.
-
-Routes API
+Consultation des articles
 
 Méthode
 
-URI
+Endpoint
 
-Nom
-
-Fonction
-
-GET
-
-/api/user
-
-—
-
-Informations de l'utilisateur authentifié
+Description
 
 GET
 
 /api/posts
-
-api.posts.index
 
 Liste des articles publiés
 
@@ -150,239 +113,269 @@ GET
 
 /api/posts/{post}
 
-api.posts.show
-
 Détail d'un article
 
-Fonctionnement de l'API
-
-GET /api/posts retourne les articles publiés au format JSON.
-
-Les résultats sont paginés avec 5 articles par page par défaut.
-
-Le paramètre per_page permet de choisir entre 1 et 50 articles par page.
-
-Les articles sont accompagnés du nom de leur auteur et des informations de leur catégorie.
-
-PostResource et CategoryResource contrôlent les données retournées.
-
-Les dates sont formatées au format ISO 8601.
-
-Les brouillons sont soumis aux autorisations définies dans PostPolicy.
-
-Un article inexistant retourne une réponse 404.
-
-Les erreurs de validation API sont retournées au format JSON.
-
-Exemple de requête :
-
-GET /api/posts?per_page=2
-Accept: application/json
-
-Pour consulter les routes API :
-
-php artisan route:list --path=api
-
-Routes principales
+Consultation des catégories
 
 Méthode
 
-URI
+Endpoint
 
-Fonction
-
-GET
-
-/
-
-Page d'accueil
+Description
 
 GET
 
-/a-propos
+/api/categories
 
-Page à propos
-
-GET
-
-/heure
-
-Affichage de l'heure
+Liste des catégories
 
 GET
 
-/posts
+/api/categories/{category}
 
-Liste des articles
+Détail d'une catégorie
 
-GET
+Les catégories retournent également le nombre d'articles publiés associés.
 
-/posts/create
+Filtrage et pagination
 
-Formulaire de création
+La liste des articles accepte les paramètres suivants :
 
-GET
+Paramètre
 
-/posts/{post}
+Description
 
-Détail d'un article
+category
 
-GET
+Filtrer par slug de catégorie
 
-/connexion
+tag
 
-Formulaire de connexion
+Filtrer par slug de tag
 
-POST
+per_page
 
-/connexion
-
-Traitement de la connexion
-
-GET
-
-/inscription
-
-Formulaire d'inscription
-
-POST
-
-/inscription
-
-Traitement de l'inscription
-
-POST
-
-/deconnexion
-
-Déconnexion
-
-GET
-
-/admin/categories
-
-Gestion des catégories
-
-GET
-
-/admin/tags
-
-Gestion des tags
-
-Pour afficher toutes les routes :
-
-php artisan route:list
-
-Tests
-
-Pour exécuter les tests automatisés :
-
-php artisan test
-
-Captures d'écran
-
-Les captures d'écran du projet sont disponibles dans le dossier screenshots/.
+Nombre d'articles par page (1 à 50)
 
 Exemples :
 
-s03-accueil.png : page d'accueil.
+GET /api/posts?category=laravel
+GET /api/posts?tag=securite
+GET /api/posts?category=laravel&tag=securite
+GET /api/posts?per_page=5
 
-s03-articles.png : liste des articles.
+Un slug inconnu ou une valeur invalide retourne une réponse HTTP 422.
 
-s03-article.png : détail d'un article.
+Authentification API
 
-s10-404.png : page d'erreur 404.
+Méthode
 
-s10-validation.png : validation des formulaires.
+Endpoint
 
-Session 13 — API REST
+Description
 
-s13-postman-liste.png : réponse JSON de la liste des articles avec pagination.
+POST
 
-s13-postman-422.png : réponse 422 lors d'une erreur de validation du paramètre per_page.
+/api/login
 
-Auteur
+Connexion et génération d'un token
 
-Nom : Slama Maram
+POST
 
-Groupe : MDW32
+/api/logout
 
-Licence
+Révocation du token
 
-Projet pédagogique réalisé dans le cadre de l'Atelier Framework Côté Serveur.
+GET
 
-Comparaison avec le starter kit Livewire
+/api/user
 
-Fonctionnalité
+Informations de l'utilisateur connecté
 
-Mini-CMS
+L'authentification utilise un token Bearer généré par Laravel Sanctum.
 
-Starter Kit Livewire
+Exemple d'en-tête :
 
-Inscription
+Authorization: Bearer YOUR_TOKEN
+Accept: application/json
 
-RegisterController
+Gestion des articles par API
 
-Fortify et CreateNewUser
+Les opérations d'écriture nécessitent une authentification Sanctum.
 
-Connexion
+Méthode
 
-LoginController
+Endpoint
 
-Fortify
+Description
 
-Déconnexion
+POST
 
-LoginController
+/api/posts
 
-Action Logout Livewire
+Créer un article
 
-Protection des routes
+PUT
 
-Middleware et authentification
+/api/posts/{post}
 
-Middleware Laravel
+Modifier un article
 
-Limitation des tentatives
+PATCH
 
-Non implémentée
+/api/posts/{post}
 
-5 tentatives par minute
+Modifier partiellement un article
 
-Mot de passe oublié
+DELETE
 
-Non implémenté
+/api/posts/{post}
 
-Disponible avec resetPasswords
+Supprimer un article
 
-Vérification email
+Les opérations réutilisent les Form Requests et les règles de la PostPolicy du site.
 
-Non implémentée
+Codes HTTP principaux
 
-Disponible avec emailVerification
+Code
 
-Double authentification
+Signification
 
-Non implémentée
+200
 
-Disponible avec twoFactorAuthentication
+Requête réussie
 
-Gestion des rôles
+201
 
-Rôle admin, Gates et Policies
+Ressource créée
 
-À développer
+204
 
-API REST
+Opération réussie sans contenu
 
-Laravel Sanctum et API Resources
+401
 
-À développer
+Authentification requise
+
+403
+
+Accès interdit
+
+404
+
+Ressource introuvable
+
+422
+
+Erreur de validation
 
 Tests
 
-Tests Pest personnalisés
+Le projet utilise Pest pour les tests automatisés.
 
-Tests fournis avec le starter kit
+Exécuter tous les tests :
 
-Le starter kit Livewire fournit une base d'authentification plus complète et plusieurs fonctionnalités de sécurité prêtes à l'emploi. Le Mini-CMS utilise une implémentation personnalisée, ce qui permet de mieux comprendre les contrôleurs, les middlewares, les Gates et les Policies.
+php artisan test
+
+Exécuter les tests de l'API :
+
+php artisan test --filter=Api
+
+Exécuter uniquement les tests de lecture :
+
+php artisan test --filter=ApiReadTest
+
+Exécuter uniquement les tests d'écriture :
+
+php artisan test --filter=ApiWriteTest
+
+Les tests vérifient notamment :
+
+L'affichage des articles publiés.
+
+Le filtrage par catégorie et par tag.
+
+Le nombre d'articles publiés par catégorie.
+
+La validation des paramètres.
+
+Les réponses JSON 404 et 422.
+
+L'authentification Sanctum.
+
+La création, la modification et la suppression des articles.
+
+Les autorisations et les interdictions d'accès.
+
+Structure importante du projet
+
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── Api/
+│   │   │   ├── AuthController.php
+│   │   │   ├── CategoryController.php
+│   │   │   └── PostController.php
+│   │   └── ...
+│   ├── Requests/
+│   │   └── Api/
+│   │       └── IndexPostRequest.php
+│   └── Resources/
+│       ├── CategoryResource.php
+│       └── PostResource.php
+├── Models/
+├── Policies/
+└── Providers/
+
+routes/
+├── web.php
+└── api.php
+
+tests/
+└── Feature/
+    ├── ApiReadTest.php
+    ├── ApiWriteTest.php
+    └── ...
+
+database/
+├── factories/
+├── migrations/
+└── seeders/
+
+Versions et tags Git
+
+Les tags Git permettent d'identifier les étapes importantes du développement.
+
+lab-01 : premières étapes du projet.
+
+lab-01b : évolution du projet.
+
+lab-02 : composants et fonctionnalités.
+
+lab-02b : amélioration de l'interface.
+
+lab-06 : gestion et administration.
+
+lab-06b : finalisation de l'administration.
+
+lab-07 : première version de l'API.
+
+lab-07b : API en lecture et tests.
+
+lab-08 : API REST avancée, authentification Sanctum et opérations protégées.
+
+Captures d'écran
+
+Les captures d'écran du projet sont regroupées dans le dossier screenshots/.
+
+Session 14
+
+screenshots/s14-postman-201.png : création d'un article avec une réponse 201 Created.
+
+screenshots/s14-postman-403.png : tentative de modification d'un article appartenant à un autre utilisateur, réponse 403 Forbidden.
+
+Dépôt GitHub
+
+https://github.com/maram595/exlaravel
+
+Projet Mini-CMS — Laravel 13
