@@ -1,380 +1,328 @@
+# Mini-CMS
 
+## Description
 
+Mini-CMS est une application de gestion de contenu développée avec Laravel 13. Elle permet de consulter des articles publiés, de gérer des brouillons et de proposer une API REST sécurisée avec Laravel Sanctum.
+
+Le projet met en pratique l'authentification, les autorisations, les relations Eloquent, les ressources JSON, la validation et les tests automatisés avec Pest.
+
+## Fonctionnalités
+
+- Consultation des articles publiés.
+- Consultation du détail d'un article.
+- Filtrage des articles par catégorie et par tag.
+- Pagination des résultats.
+- Inscription, connexion et déconnexion des utilisateurs.
+- Création, modification et suppression des articles.
+- Gestion des brouillons et de la publication.
+- Association des articles à une catégorie et à plusieurs tags.
+- Espace d'administration réservé aux administrateurs.
+- Gestion des catégories et des tags.
+- Protection des accès avec les Gates et les Policies.
+- API REST au format JSON.
+- Authentification de l'API avec des jetons Laravel Sanctum.
+- Tests automatisés avec Pest.
+
+## Installation
+
+### Bash
+
+Cloner le dépôt :
+
+```bash
 git clone https://github.com/maram595/exlaravel.git
 cd exlaravel
+```
 
-2. Installer les dépendances
+Installer les dépendances :
 
+```bash
 composer install
 npm install
+npm run build
+```
 
-3. Configurer l'environnement
+Configurer l'environnement :
 
+```bash
 cp .env.example .env
 php artisan key:generate
+```
 
-Sous Windows PowerShell, si la commande cp n'est pas disponible :
+Configurer la base de données SQLite dans le fichier `.env`.
 
-Copy-Item .env.example .env
+Préparer la base de données et les données de test :
 
-Configurer la connexion à la base de données dans .env.
+```bash
+php artisan migrate:fresh --seed
+```
 
-4. Préparer la base de données
+Lancer l'application :
 
-php artisan migrate
-
-5. Lancer l'application
-
-Dans un premier terminal :
-
-php artisan serve
-
-Dans un deuxième terminal :
-
-npm run dev
+```bash
+composer run dev
+```
 
 L'application est accessible à l'adresse :
 
-http://127.0.0.1:8000
+http://localhost:8000
 
-Fonctionnalités principales
+### PowerShell
 
-Espace public
+Cloner le dépôt :
 
-Affichage des articles publiés.
+```powershell
+git clone https://github.com/maram595/exlaravel.git
+cd exlaravel
+```
 
-Consultation du détail d'un article.
+Installer les dépendances :
 
-Consultation des articles par catégorie.
+```powershell
+composer install
+npm install
+npm run build
+```
 
-Affichage des catégories et des tags.
+Configurer l'environnement :
 
-Pagination des articles.
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-Authentification
+Configurer la base de données SQLite dans le fichier `.env`.
 
-Inscription des utilisateurs.
+Préparer la base de données et les données de test :
 
-Connexion et déconnexion.
+```powershell
+php artisan migrate:fresh --seed
+```
 
-Gestion des sessions.
+Lancer l'application :
 
-Protection des routes nécessitant une authentification.
+```powershell
+composer run dev
+```
 
-Gestion des articles
+L'application est accessible à l'adresse :
 
-Création d'articles.
+http://localhost:8000
 
-Modification et suppression.
+## Comptes de test
 
-Gestion du titre, du slug, de l'extrait et du contenu.
+Le seeder crée un compte administrateur :
 
-Publication et dépublication.
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | test@example.com | password |
 
-Association à une catégorie.
+Les autres utilisateurs sont générés par les factories avec des adresses email aléatoires.
 
-Association à plusieurs tags.
+## API
 
-Gestion des brouillons.
+L'API est accessible à partir de :
 
-Administration
-
-Accès réservé aux administrateurs.
-
-Gestion des catégories.
-
-Gestion des tags.
-
-Contrôle des permissions avec les Gates et les Policies.
-
-Protection des routes d'administration.
-
-API REST
-
-L'API est installée avec Laravel Sanctum.
+http://localhost:8000/api
 
 Les réponses sont au format JSON.
 
-Consultation des articles
+### Endpoints
 
-Méthode
-
-Endpoint
-
-Description
-
-GET
-
-/api/posts
-
-Liste des articles publiés
-
-GET
-
-/api/posts/{post}
-
-Détail d'un article
-
-Consultation des catégories
-
-Méthode
-
-Endpoint
-
-Description
-
-GET
-
-/api/categories
-
-Liste des catégories
-
-GET
-
-/api/categories/{category}
-
-Détail d'une catégorie
-
-Les catégories retournent également le nombre d'articles publiés associés.
-
-Filtrage et pagination
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | `/api/posts` | Liste paginée des articles publiés |
+| GET | `/api/posts/{post}` | Détail d'un article |
+| POST | `/api/posts` | Créer un article |
+| PUT | `/api/posts/{post}` | Modifier un article |
+| PATCH | `/api/posts/{post}` | Modifier partiellement un article |
+| DELETE | `/api/posts/{post}` | Supprimer un article |
+| GET | `/api/categories` | Liste des catégories |
+| GET | `/api/categories/{category}` | Détail d'une catégorie |
+| GET | `/api/tags` | Liste des tags |
+| GET | `/api/tags/{tag}` | Détail d'un tag |
+| POST | `/api/login` | Connexion et génération d'un jeton |
+| POST | `/api/logout` | Révocation du jeton courant |
+| GET | `/api/user` | Informations de l'utilisateur connecté |
 
 La liste des articles accepte les paramètres suivants :
 
-Paramètre
-
-Description
-
-category
-
-Filtrer par slug de catégorie
-
-tag
-
-Filtrer par slug de tag
-
-per_page
-
-Nombre d'articles par page (1 à 50)
+| Paramètre | Description |
+|---|---|
+| `category` | Filtrer par slug de catégorie |
+| `tag` | Filtrer par slug de tag |
+| `per_page` | Nombre d'articles par page, de 1 à 50 |
 
 Exemples :
 
+```text
 GET /api/posts?category=laravel
 GET /api/posts?tag=securite
 GET /api/posts?category=laravel&tag=securite
 GET /api/posts?per_page=5
+```
 
-Un slug inconnu ou une valeur invalide retourne une réponse HTTP 422.
+Les listes de catégories et de tags retournent le nombre d'articles publiés associés (`posts_count`).
 
-Authentification API
+### Authentification par jeton
 
-Méthode
+L'authentification utilise Laravel Sanctum.
 
-Endpoint
+Pour obtenir un jeton, envoyer une requête POST à `/api/login` avec un email et un mot de passe :
 
-Description
+```powershell
+curl.exe -X POST http://localhost:8000/api/login `
+  -H "Accept: application/json" `
+  -H "Content-Type: application/json" `
+  -d "{\"email\":\"test@example.com\",\"password\":\"password\"}"
+```
 
-POST
+La réponse contient un jeton Bearer :
 
-/api/login
+```json
+{
+  "token": "VOTRE_JETON",
+  "token_type": "Bearer"
+}
+```
 
-Connexion et génération d'un token
+Pour accéder aux routes protégées, envoyer les en-têtes suivants :
 
-POST
-
-/api/logout
-
-Révocation du token
-
-GET
-
-/api/user
-
-Informations de l'utilisateur connecté
-
-L'authentification utilise un token Bearer généré par Laravel Sanctum.
-
-Exemple d'en-tête :
-
-Authorization: Bearer YOUR_TOKEN
+```text
 Accept: application/json
+Authorization: Bearer VOTRE_JETON
+```
 
-Gestion des articles par API
+Exemple de création d'article :
 
-Les opérations d'écriture nécessitent une authentification Sanctum.
+```powershell
+curl.exe -X POST http://localhost:8000/api/posts `
+  -H "Accept: application/json" `
+  -H "Authorization: Bearer VOTRE_JETON" `
+  -H "Content-Type: application/json" `
+  -d "{\"title\":\"Mon article\",\"body\":\"Contenu de l'article\"}"
+```
 
-Méthode
+Pour se déconnecter et révoquer le jeton courant :
 
-Endpoint
+```powershell
+curl.exe -X POST http://localhost:8000/api/logout `
+  -H "Accept: application/json" `
+  -H "Authorization: Bearer VOTRE_JETON"
+```
 
-Description
+La déconnexion retourne une réponse HTTP 204 sans contenu.
 
-POST
+Ne jamais publier un véritable jeton dans le dépôt Git ou dans les captures d'écran.
 
-/api/posts
+### Codes d'erreur
 
-Créer un article
+| Code HTTP | Signification |
+|---|---|
+| 200 | Requête réussie |
+| 201 | Ressource créée ou jeton généré |
+| 204 | Opération réussie sans contenu |
+| 401 | Authentification requise ou jeton invalide |
+| 403 | Accès interdit |
+| 404 | Ressource introuvable |
+| 422 | Erreur de validation |
 
-PUT
+### Exemple curl.exe
 
-/api/posts/{post}
+Consulter les articles publiés :
 
-Modifier un article
+```powershell
+curl.exe -H "Accept: application/json" http://localhost:8000/api/posts
+```
 
-PATCH
+Consulter les tags :
 
-/api/posts/{post}
+```powershell
+curl.exe -H "Accept: application/json" http://localhost:8000/api/tags
+```
 
-Modifier partiellement un article
+Filtrer les articles par tag :
 
-DELETE
+```powershell
+curl.exe -H "Accept: application/json" "http://localhost:8000/api/posts?tag=securite"
+```
 
-/api/posts/{post}
+Consulter une catégorie :
 
-Supprimer un article
+```powershell
+curl.exe -H "Accept: application/json" http://localhost:8000/api/categories/1
+```
 
-Les opérations réutilisent les Form Requests et les règles de la PostPolicy du site.
+## Captures d'écran
 
-Codes HTTP principaux
+Les captures d'écran disponibles sont regroupées dans le dossier `screenshots/`.
 
-Code
+### Interface et navigation
 
-Signification
+![Page d'accueil](screenshots/s01-accueil.png)
 
-200
+![Page de bienvenue](screenshots/s01-bienvenue.png)
 
-Requête réussie
+![Liste des articles](screenshots/s03-articles.png)
 
-201
+![Détail d'un article](screenshots/s03-article.png)
 
-Ressource créée
+### Validation et administration
 
-204
+![Erreur 404](screenshots/s10-404.png)
 
-Opération réussie sans contenu
+![Validation](screenshots/s10-validation.png)
 
-401
+![Accès administrateur interdit](screenshots/s12-admin-interdit.png)
 
-Authentification requise
+![Menu auteur](screenshots/s12-menu-auteur.png)
 
-403
+## Choix d'architecture
 
-Accès interdit
+### Pourquoi les écritures de l'API passent par PostPolicy
 
-404
+La `PostPolicy` centralise les règles d'autorisation liées aux articles.
 
-Ressource introuvable
+- Un utilisateur peut consulter un article publié.
+- Un utilisateur connecté peut consulter son propre brouillon.
+- Le propriétaire d'un article peut le modifier et le supprimer.
+- Un administrateur peut modifier et supprimer les articles.
 
-422
+Le contrôleur API utilise `Gate::authorize()` pour vérifier les autorisations avant certaines opérations. Les Form Requests prennent en charge la validation des données et les autorisations nécessaires.
 
-Erreur de validation
+Cette organisation évite de disperser les règles d'accès dans les contrôleurs et permet de réutiliser les règles du projet.
 
-Tests
+### Pourquoi preventLazyLoading est activé
 
-Le projet utilise Pest pour les tests automatisés.
+Dans `AppServiceProvider`, le projet utilise :
 
-Exécuter tous les tests :
+```php
+Model::preventLazyLoading(! app()->isProduction());
+```
 
-php artisan test
+Cette configuration détecte les chargements tardifs non prévus des relations Eloquent pendant le développement et les tests.
 
-Exécuter les tests de l'API :
+Par exemple, parcourir une liste d'articles puis accéder à l'auteur de chaque article sans charger préalablement la relation peut provoquer plusieurs requêtes SQL : c'est le problème N+1.
 
-php artisan test --filter=Api
+Pour l'éviter, le contrôleur utilise notamment :
 
-Exécuter uniquement les tests de lecture :
+```php
+Post::published()->with('user', 'category');
+```
 
-php artisan test --filter=ApiReadTest
+Le chargement anticipé des relations réduit le nombre de requêtes et améliore les performances.
 
-Exécuter uniquement les tests d'écriture :
+### Pourquoi l'API utilise des jetons et non la session
 
-php artisan test --filter=ApiWriteTest
+L'API utilise Laravel Sanctum avec des jetons Bearer.
 
-Les tests vérifient notamment :
+Contrairement à l'authentification web basée sur une session et des cookies, le client API transmet son jeton dans l'en-tête `Authorization`.
 
-L'affichage des articles publiés.
+Cette approche permet à des clients externes, comme Postman ou une application mobile, d'accéder aux routes protégées sans dépendre de la session du navigateur.
 
-Le filtrage par catégorie et par tag.
+Le jeton courant peut être révoqué lors de la déconnexion avec Sanctum.
 
-Le nombre d'articles publiés par catégorie.
-
-La validation des paramètres.
-
-Les réponses JSON 404 et 422.
-
-L'authentification Sanctum.
-
-La création, la modification et la suppression des articles.
-
-Les autorisations et les interdictions d'accès.
-
-Structure importante du projet
-
-app/
-├── Http/
-│   ├── Controllers/
-│   │   ├── Api/
-│   │   │   ├── AuthController.php
-│   │   │   ├── CategoryController.php
-│   │   │   └── PostController.php
-│   │   └── ...
-│   ├── Requests/
-│   │   └── Api/
-│   │       └── IndexPostRequest.php
-│   └── Resources/
-│       ├── CategoryResource.php
-│       └── PostResource.php
-├── Models/
-├── Policies/
-└── Providers/
-
-routes/
-├── web.php
-└── api.php
-
-tests/
-└── Feature/
-    ├── ApiReadTest.php
-    ├── ApiWriteTest.php
-    └── ...
-
-database/
-├── factories/
-├── migrations/
-└── seeders/
-
-Versions et tags Git
-
-Les tags Git permettent d'identifier les étapes importantes du développement.
-
-lab-01 : premières étapes du projet.
-
-lab-01b : évolution du projet.
-
-lab-02 : composants et fonctionnalités.
-
-lab-02b : amélioration de l'interface.
-
-lab-06 : gestion et administration.
-
-lab-06b : finalisation de l'administration.
-
-lab-07 : première version de l'API.
-
-lab-07b : API en lecture et tests.
-
-lab-08 : API REST avancée, authentification Sanctum et opérations protégées.
-
-Captures d'écran
-
-Les captures d'écran du projet sont regroupées dans le dossier screenshots/.
-
-Session 14
-
-screenshots/s14-postman-201.png : création d'un article avec une réponse 201 Created.
-
-screenshots/s14-postman-403.png : tentative de modification d'un article appartenant à un autre utilisateur, réponse 403 Forbidden.
-
-Dépôt GitHub
+## Dépôt GitHub
 
 https://github.com/maram595/exlaravel
 
